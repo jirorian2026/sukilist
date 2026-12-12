@@ -178,7 +178,7 @@ export async function renderCardPng(list, origin) {
         const src = item.image.src.endsWith(".webp")
           ? item.image.src.replace("assets/", "assets/jpg/").replace(/\.webp$/, ".jpg")
           : item.image.src;
-        imgData = await toDataUri(src, "https://sukilist.pages.dev");
+        imgData = await toDataUri(src, "https://jirorian2026.github.io/sukilist");
       }
       else if (item.image?.type === "url") imgData = await toDataUri(item.image.src, origin);
     } catch {
