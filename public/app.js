@@ -2,7 +2,7 @@
 // 作成フローはB案：全件の行が縦に並び、済んだ項目は畳まれ、今の項目だけ開く。
 "use strict";
 
-const ASSET_BASE = "https://sukilist.pages.dev/";
+const ASSET_BASE = "https://sukilist-assets.pages.dev/";
 function dispSrc(image) { if (!image || !image.src) return ""; return image.type === "asset" ? ASSET_BASE + image.src : image.src; }
 
 /* ---------- 候補カタログ（本体優先キュレーション） ---------- */
