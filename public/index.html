@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好きリスト | あなたの"好き"をリストに。</title>
+<meta name="description" content="登録不要。自分の好きなものを写真付きリストにして、Xで共有できるサービスです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="好きリスト">
+<meta property="og:title" content="好きリスト">
+<meta property="og:description" content="あなたの&quot;好き&quot;をリストに。登録不要で、写真付きリストをXで共有できます。">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><a href="/" class="logo"><span class="heart">♥</span> 好きリスト</a></header>
+
+<!-- トップ -->
+<main class="wrap" id="viewTop">
+  <section class="hero">
+    <p class="catch">あなたの<span class="accent">"好き"</span>をリストに。</p>
+    <p class="lead">登録不要。開いたらすぐ作れます。<br>好きなものを写真で並べて、Xでシェアしよう。</p>
+  </section>
+
+  <p class="sample-label">共有カードの見本（Xのリンクカード）</p>
+  <div class="share-card" id="sampleCard"></div>
+
+  <section class="howto">
+    <h2>作り方は3ステップ</h2>
+    <div class="step"><span class="num">1</span><span><strong>件数を決める</strong> ― 1・3・5・7・10件から。打線モードは9件です。</span></div>
+    <div class="step"><span class="num">2</span><span><strong>写真を選んで、ひと言</strong> ― 候補の写真をタップして選ぶだけ。ひと言は任意です。</span></div>
+    <div class="step"><span class="num">3</span><span><strong>カード画像で共有</strong> ― リストページと、X投稿用のカード画像（横長2:1）ができます。</span></div>
+  </section>
+
+  <section class="cta-block">
+    <p class="catch">あなたの<span class="accent">"好き"</span>をリストに。</p>
+    <button class="btn-primary" id="startBtn">リストを作る</button>
+    <p class="note">登録不要。ひとつから作れます。</p>
+  </section>
+</main>
+
+<!-- 作成 -->
+<main class="wrap hidden" id="viewCreate">
+  <div class="field">
+    <label for="listTitle">リストのタイトル</label>
+    <input type="text" id="listTitle" maxlength="60" placeholder="例：最近ハマった5つ">
+  </div>
+  <div class="field">
+    <label for="listCreator">あなたの名前（任意）</label>
+    <input type="text" id="listCreator" maxlength="30" placeholder="例：ミヤノ">
+  </div>
+  <div class="field">
+    <label for="listIntro">紹介文（任意）</label>
+    <input type="text" id="listIntro" maxlength="200" placeholder="例：今年買ってよかったもの中心です">
+  </div>
+
+  <div class="field">
+    <label>件数（順位なし）</label>
+    <div class="count-chips" id="countChips"></div>
+  </div>
+
+  <div id="itemsBox"></div>
+
+  <button class="btn-primary" id="finishBtn" disabled>完成する</button>
+  <button class="btn-sub" id="backBtn">トップに戻る</button>
+</main>
+
+<!-- 完成 -->
+<main class="wrap hidden" id="viewDone">
+  <p class="done-lead">リストができました！</p>
+  <div class="share-card" id="doneCard"></div>
+  <p style="margin:18px 0 0">
+    <a class="btn-primary" id="postXBtn" href="#" target="_blank" rel="noopener">Xに投稿する</a>
+  </p>
+  <button class="btn-sub" id="copyBtn">リストのリンクをコピー</button>
+  <button class="btn-sub" id="againBtn">もうひとつ作る</button>
+  <p class="done-note">Xにリンクを貼ると、上のカード画像が自動で大きく表示されます。<br>画像を手元に残したい場合は、カードを長押し／右クリックで保存できます。</p>
+</main>
+
+<footer class="site-footer"><a href="/about.html">このサイトについて・削除申請</a></footer>
+<script src="/app.js"></script>
+</body>
+</html>

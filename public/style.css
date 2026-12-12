@@ -1,0 +1,183 @@
+:root {
+  --bg: #101014;
+  --surface: #1b1b21;
+  --surface2: #232329;
+  --text: #ffffff;
+  --muted: #a7a7b0;
+  --border: #33333c;
+  --orange: #f97d16;
+  --orange2: #ffa726;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--orange2); }
+.wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+.center { text-align: center; padding-top: 80px; }
+
+.site-header { max-width: 680px; margin: 0 auto; padding: 16px; }
+.logo { color: var(--text); text-decoration: none; font-weight: 900; font-size: 20px; }
+.logo .heart { color: var(--orange); }
+.site-footer { max-width: 680px; margin: 0 auto; padding: 24px 16px 40px; text-align: center; }
+.site-footer a { color: var(--muted); font-size: 13px; }
+
+/* ---------- トップ ---------- */
+.hero { text-align: center; padding: 28px 0 8px; }
+.hero .catch {
+  font-size: clamp(19px, 5.6vw, 34px);
+  font-weight: 900;
+  white-space: nowrap;
+  margin: 0 0 10px;
+}
+.hero .catch .accent { color: var(--orange); }
+.hero .lead { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+
+.sample-label { color: var(--muted); font-size: 12px; margin: 26px 0 8px; }
+.share-card {
+  border-radius: 14px; overflow: hidden; background: var(--surface);
+  border: 1px solid var(--border);
+}
+.share-card .row { display: flex; }
+.share-card .cell { flex: 1 1 0; min-width: 0; }
+.share-card .cell.centered { margin: 0 auto; }
+.share-card .photo { position: relative; overflow: hidden; background: #2a2a32; }
+.share-card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.share-card .photo .badge {
+  position: absolute; top: 6px; left: 6px; background: var(--orange); color: #fff;
+  font-size: 11px; font-weight: 900; border-radius: 999px; padding: 2px 7px;
+}
+.share-card .photo .tile-init {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  color: #8a8a95; font-weight: 900; font-size: 26px;
+}
+.share-card .nameband {
+  background: var(--surface); color: #fff; text-align: center; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px 2px; line-height: 1.25; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.share-card .band {
+  background: linear-gradient(90deg, var(--orange2), var(--orange));
+  color: #fff; font-weight: 900; display: flex; justify-content: space-between;
+  align-items: center; padding: 10px 14px; font-size: 15px;
+}
+
+.howto { margin-top: 30px; }
+.howto h2 { font-size: 17px; margin: 0 0 12px; }
+.step {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 13px 14px; margin-bottom: 10px; font-size: 14px; line-height: 1.6;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.step .num {
+  background: var(--orange); color: #fff; font-weight: 900; border-radius: 999px;
+  width: 24px; height: 24px; flex: 0 0 24px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; margin-top: 1px;
+}
+
+.cta-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  text-align: center; padding: 26px 18px; margin-top: 30px;
+}
+.cta-block .catch { font-size: clamp(17px, 5vw, 24px); font-weight: 900; white-space: nowrap; margin: 0 0 16px; }
+.cta-block .catch .accent { color: var(--orange); }
+.cta-block .note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+
+.btn-primary {
+  display: block; width: 100%; border: none; cursor: pointer; text-decoration: none;
+  background: linear-gradient(90deg, var(--orange2), var(--orange));
+  color: #fff; font-weight: 900; font-size: 17px; text-align: center;
+  border-radius: 999px; padding: 16px 20px;
+}
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-sub {
+  display: block; width: 100%; cursor: pointer; margin-top: 10px;
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  font-weight: 700; font-size: 14px; border-radius: 999px; padding: 12px 16px; text-decoration: none; text-align: center;
+}
+.linklike { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 12px; text-decoration: underline; }
+
+/* ---------- 作成画面 ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.field input[type="text"], .field textarea {
+  width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  border-radius: 10px; padding: 12px; font-size: 16px; font-family: inherit;
+}
+.field input:focus, .field textarea:focus { outline: 2px solid var(--orange); border-color: transparent; }
+.count-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+.chip {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.chip.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+.item-row {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin-bottom: 10px; overflow: hidden;
+}
+.item-row.done { display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer; }
+.item-row.done .thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: #2a2a32; flex: 0 0 46px; }
+.item-row.done .thumb.tile { display: flex; align-items: center; justify-content: center; color: #8a8a95; font-weight: 900; }
+.item-row.done .nm { font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-row.done .edit { color: var(--muted); font-size: 12px; }
+.item-row.open { padding: 14px; border-color: var(--orange); }
+.item-row .row-head { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+.cand-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.cand {
+  position: relative; border: 2px solid transparent; border-radius: 10px; overflow: hidden;
+  cursor: pointer; padding: 0; background: #2a2a32; aspect-ratio: 1;
+}
+.cand img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cand.selected { border-color: var(--orange); }
+.cand.selected::after {
+  content: "✓"; position: absolute; top: 4px; right: 4px; background: var(--orange); color: #fff;
+  width: 22px; height: 22px; border-radius: 999px; font-size: 13px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.cand-note { font-size: 12px; color: var(--muted); margin: 4px 0; }
+.alt-actions { display: flex; gap: 8px; margin: 10px 0; }
+.alt-actions .btn-sub { margin-top: 0; }
+.more-btn { width: 100%; margin: 4px 0 8px; }
+.selected-mark { font-size: 13px; color: var(--orange2); font-weight: 700; margin: 6px 0; }
+
+/* ---------- リストページ（J3） ---------- */
+.title-block { padding: 18px 0 6px; }
+.title-block .creator { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
+.title-block h1 { font-size: 26px; margin: 0 0 8px; line-height: 1.35; }
+.title-block .intro { color: var(--text); line-height: 1.7; margin: 0 0 8px; font-size: 14px; }
+.title-block .meta { color: var(--muted); font-size: 12px; margin: 0; }
+.items { margin-top: 18px; }
+.item-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; margin-bottom: 14px;
+}
+.item-photo { position: relative; aspect-ratio: 16 / 9; background: #2a2a32; }
+.item-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-photo .tile {
+  height: 100%; display: flex; align-items: center; justify-content: center;
+  color: #8a8a95; font-weight: 900; font-size: 44px;
+}
+.item-photo .badge {
+  position: absolute; top: 10px; left: 10px; background: var(--orange); color: #fff;
+  font-weight: 900; font-size: 13px; border-radius: 999px; padding: 4px 10px;
+}
+.item-body { padding: 14px 16px 16px; }
+.item-body .cat {
+  display: inline-block; background: var(--surface2); color: var(--orange2);
+  font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 9px; margin-bottom: 8px;
+}
+.item-body h3 { margin: 0 0 6px; font-size: 19px; }
+.item-body p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 14px; }
+.report-line { text-align: center; margin-top: 26px; }
+
+/* ---------- 完成画面 ---------- */
+.done-lead { text-align: center; font-weight: 900; font-size: 20px; margin: 18px 0 14px; }
+.done-note { color: var(--muted); font-size: 13px; line-height: 1.7; text-align: center; margin-top: 14px; }
+.hidden { display: none !important; }
