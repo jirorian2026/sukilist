@@ -84,15 +84,62 @@ async function commonsResults(q) {
   return results.map(({ demote, ...r }) => r);
 }
 
-export async function onRequestGet({ request }) {
+// Google Custom Search（画像検索）。環境変数 GOOGLE_CSE_KEY / GOOGLE_CSE_CX がある時だけ使う
+async function cseResults(q, env) {
+  if (!env?.GOOGLE_CSE_KEY || !env?.GOOGLE_CSE_CX) return [];
+  const api =
+    "https://www.googleapis.com/customsearch/v1?searchType=image&num=10&safe=active" +
+    "&key=" + encodeURIComponent(env.GOOGLE_CSE_KEY) +
+    "&cx=" + encodeURIComponent(env.GOOGLE_CSE_CX) +
+    "&q=" + encodeURIComponent(q);
+  const res = await fetch(api, UA);
+  if (!res.ok) return [];
+  const data = await res.json();
+  return (data.items || [])
+    .filter((it) => it.link && /^https:\/\//.test(it.link))
+    .map((it) => ({
+      src: it.image?.thumbnailLink || it.link,
+      full: it.link,
+      alt: it.title || "",
+      license: "",
+    }));
+}
+
+// Serper（Google画像検索の結果を返すAPI）。環境変数 SERPER_API_KEY がある時だけ使う
+async function serperResults(q, env) {
+  if (!env?.SERPER_API_KEY) return [];
+  const res = await fetch("https://google.serper.dev/images", {
+    method: "POST",
+    headers: { "X-API-KEY": env.SERPER_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ q, num: 20, gl: "jp", hl: "ja" }),
+  });
+  if (!res.ok) return [];
+  const data = await res.json();
+  return (data.images || [])
+    .filter((it) => it.imageUrl && /^https:\/\//.test(it.imageUrl))
+    .map((it) => ({
+      src: it.thumbnailUrl || it.imageUrl,
+      full: it.imageUrl,
+      alt: it.title || "",
+      license: "",
+    }));
+}
+
+export async function onRequestGet({ request, env }) {
   const q = (new URL(request.url).searchParams.get("q") || "").trim().slice(0, 60);
   if (!q) return json({ results: [] });
-  const [reps, commons] = await Promise.all([wikiRepresentatives(q), commonsResults(q).catch(() => [])]);
-  const seen = new Set(reps.map((r) => r.src));
-  const merged = [...reps];
-  for (const r of commons) {
-    if (seen.has(r.src) || seen.has(r.full)) continue;
-    seen.add(r.src);
+  const [serper, cse, reps, commons] = await Promise.all([
+    serperResults(q, env).catch(() => []),
+    cseResults(q, env).catch(() => []),
+    wikiRepresentatives(q),
+    commonsResults(q).catch(() => []),
+  ]);
+  const seen = new Set();
+  const merged = [];
+  for (const r of [...serper, ...cse, ...reps, ...commons]) {
+    const key = r.full || r.src;
+    if (seen.has(key) || seen.has(r.src)) continue;
+    seen.add(key); seen.add(r.src);
     merged.push(r);
   }
   return json({ results: merged.slice(0, 18) });

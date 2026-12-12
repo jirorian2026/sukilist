@@ -58,9 +58,9 @@ export function validateList(input) {
     } else if (
       img.type === "url" &&
       typeof img.src === "string" &&
-      /^https:\/\/upload\.wikimedia\.org\/[^\s"']+$/.test(img.src)
+      /^https:\/\/[^\s"']+$/.test(img.src) && img.src.length <= 2000
     ) {
-      // フェーズ1では候補画像のURLは Wikimedia Commons のみ許可する
+      // 候補画像のURL（Google画像検索・Wikimedia等）。https のみ許可
       item.image = { type: "url", src: img.src };
     } else if (img.type === "upload" && typeof img.src === "string" && UPLOAD_RE.test(img.src) && img.src.length <= 450000) {
       item.image = { type: "upload", src: img.src };

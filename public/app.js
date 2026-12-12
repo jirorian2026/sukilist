@@ -134,7 +134,7 @@ COUNTS.forEach((c) => {
 
 function candidatesFor(item) {
   if (item.match) return CANDS[item.match].list.map((src) => ({ type: "asset", src }));
-  if (item.remote) return item.remote.map((r) => ({ type: "url", src: r.src, alt: r.alt }));
+  if (item.remote) return item.remote.map((r) => ({ type: "url", src: r.full || r.src, thumb: r.src, alt: r.alt }));
   return [];
 }
 
@@ -219,7 +219,7 @@ function editorRow(item, idx) {
       shownCands.forEach((cand) => {
         const b = document.createElement("button");
         b.className = "cand" + (selectedSrc === cand.src ? " selected" : "");
-        b.innerHTML = `<img src="${cand.type === "asset" ? ASSET_BASE + cand.src : cand.src}" alt="${escapeAttr(cand.alt || item.name)}" loading="lazy">`;
+        b.innerHTML = `<img src="${cand.type === "asset" ? ASSET_BASE + cand.src : (cand.thumb || cand.src)}" alt="${escapeAttr(cand.alt || item.name)}" loading="lazy">`;
         b.addEventListener("click", () => {
           item.image = { type: cand.type, src: cand.src };
           if (cat) item.category = cat.cat;
