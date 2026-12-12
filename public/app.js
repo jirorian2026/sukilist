@@ -143,18 +143,26 @@ function candidatesFor(item) {
 }
 
 let fetchTimer = null;
-function scheduleRemoteFetch(item, idx) {
+async function fetchRemoteNow(item, idx) {
   clearTimeout(fetchTimer);
-  fetchTimer = setTimeout(async () => {
-    if (item.name.trim().length < 2 || item.remoteFor === item.name) return;
-    try {
-      const r = await fetch("/api/images?q=" + encodeURIComponent(item.name.trim()));
-      const data = await r.json();
-      item.remote = data.results || [];
-      item.remoteFor = item.name;
-    } catch { item.remote = []; item.remoteFor = item.name; }
-    if (openIdx === idx) renderItems(false);
-  }, 450);
+  if (item.name.trim().length < 2 || item.remoteFor === item.name) return;
+  const target = item.name;
+  try {
+    const r = await fetch("/api/images?q=" + encodeURIComponent(target.trim()));
+    const data = await r.json();
+    if (item.name !== target) return; // 取得中に入力が変わったら結果を捨てる
+    item.remote = data.results || [];
+    item.remoteFor = item.name;
+  } catch {
+    if (item.name !== target) return;
+    item.remote = []; item.remoteFor = item.name;
+  }
+  if (openIdx === idx) renderItems(false);
+}
+function scheduleRemoteFetch(item, idx) {
+  // 打ち込み途中では始めない。入力が止まってから1.5秒後にだけ自動で探す
+  clearTimeout(fetchTimer);
+  fetchTimer = setTimeout(() => fetchRemoteNow(item, idx), 1500);
 }
 
 function renderCreate() { renderItems(); }
@@ -281,6 +289,8 @@ function editorRow(item, idx) {
     }
     updateFinish();
   });
+  nameInput.addEventListener("blur", () => fetchRemoteNow(item, idx));
+  nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); fetchRemoteNow(item, idx); } });
   const cn = div.querySelector(".cardname-input");
   if (cn) cn.addEventListener("input", () => { item.cardName = cn.value; });
   div.querySelector(".comment-input").addEventListener("input", (e) => { item.comment = e.target.value; });
@@ -348,8 +358,9 @@ document.getElementById("finishBtn").addEventListener("click", async () => {
     createdUrl = data.url;
     const listForCard = { ...payload, title: payload.title || "わたしの好きリスト" };
     renderCard(document.getElementById("doneCard"), listForCard);
-    const lines = payload.items.map((it, i) => (payload.mode === "dasen" ? `${i + 1}番 ${it.name}` : it.name)).join("\n");
-    const text = `${listForCard.title}\n${lines}\n${createdUrl}\n#好きリスト`;
+    const NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
+    const lines = payload.items.map((it, i) => (payload.mode === "dasen" ? `${i + 1}番 ${it.name}` : `${NUMS[i] || (i + 1) + "."}${it.name}`)).join("\n");
+    const text = `【${listForCard.title}】\n${lines}\n${createdUrl}\n#好きリスト`;
     document.getElementById("postXBtn").href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
     show("done");
   } catch (e) {
