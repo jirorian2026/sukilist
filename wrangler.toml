@@ -6,11 +6,10 @@ compatibility_date = "2024-11-01"
 # resvg-wasm が WebAssembly を使うため nodejs_compat は不要だが、
 # 将来の互換性のため付けておく
 compatibility_flags = ["nodejs_compat"]
-
 # リスト保存用 KV（本番デプロイ前に `wrangler kv namespace create LISTS` で
 # 作成し、下の id を差し替える。ローカルの wrangler pages dev では自動で
 # ローカルKVが使われるため id はプレースホルダでよい）
 [[kv_namespaces]]
 binding = "LISTS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
-preview_id = "REPLACE_WITH_KV_PREVIEW_NAMESPACE_ID"
+id = "53a9eb86678c43ef9019b4fe07b770e8"
+preview_id = "53a9eb86678c43ef9019b4fe07b770e8"
