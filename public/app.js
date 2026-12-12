@@ -372,6 +372,7 @@ document.getElementById("finishBtn").addEventListener("click", async () => {
   }
 });
 
+document.getElementById("editBtn").addEventListener("click", () => { renderItems(false); show("create"); });
 document.getElementById("copyBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(createdUrl); alert("リンクをコピーしました"); }
   catch { prompt("このリンクをコピーしてください", createdUrl); }
