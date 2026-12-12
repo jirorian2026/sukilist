@@ -13,9 +13,35 @@ function clean(u) {
   return (u || "").split("?")[0];
 }
 
-// Wikipedia（ja/en）で上位記事を引き、RESTサマリーの代表画像を集める
+async function wikiSummary(lang, title) {
+  try {
+    const sres = await fetch(
+      `https://${lang}.wikipedia.org/api/rest_v1/page/summary/` + encodeURIComponent(title.replace(/ /g, "_")),
+      UA
+    );
+    if (!sres.ok) return null;
+    const s = await sres.json();
+    if (s.type !== "standard") return null;
+    const src = clean(s.originalimage?.source || s.thumbnail?.source);
+    if (!src || !/^https:\/\/upload\.wikimedia\.org\//.test(src)) return null;
+    return { src, full: src, alt: s.title || title, license: "Wikipedia代表画像", rep: true };
+  } catch {
+    return null;
+  }
+}
+
+// Wikipedia（ja/en）の代表画像を集める。
+// まず入力そのものを記事タイトルとして直接引き（略称・原題はリダイレクトで解決）、
+// 次に検索上位を補助として足す。
 async function wikiRepresentatives(q) {
   const out = [];
+  const add = (r) => {
+    if (r && !out.some((x) => x.src === r.src)) out.push(r);
+  };
+  // 直接引き（ja → en）
+  add(await wikiSummary("ja", q));
+  add(await wikiSummary("en", q));
+  // 検索の最上位1件ずつ（検索エンジンの第1候補はだいたい本体）
   for (const lang of ["ja", "en"]) {
     try {
       const api =
@@ -25,23 +51,10 @@ async function wikiRepresentatives(q) {
       if (!res.ok) continue;
       const data = await res.json();
       const pages = Object.values(data?.query?.pages || {}).sort((a, b) => a.index - b.index);
-      for (const p of pages.slice(0, 2)) {
-        try {
-          const sres = await fetch(
-            `https://${lang}.wikipedia.org/api/rest_v1/page/summary/` + encodeURIComponent(p.title.replace(/ /g, "_")),
-            UA
-          );
-          if (!sres.ok) continue;
-          const s = await sres.json();
-          const src = clean(s.originalimage?.source || s.thumbnail?.source);
-          if (!src || !/^https:\/\/upload\.wikimedia\.org\//.test(src)) continue;
-          if (out.some((r) => r.src === src)) continue;
-          out.push({ src, full: src, alt: s.title || p.title, license: "Wikipedia代表画像", rep: true });
-        } catch { /* 1件の失敗は無視 */ }
-      }
+      if (pages[0]) add(await wikiSummary(lang, pages[0].title));
     } catch { /* 言語単位の失敗は無視 */ }
   }
-  return out;
+  return out.slice(0, 3);
 }
 
 async function commonsResults(q) {
