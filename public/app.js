@@ -133,16 +133,20 @@ COUNTS.forEach((c) => {
 });
 
 function candidatesFor(item) {
-  if (item.match) return CANDS[item.match].list.map((src) => ({ type: "asset", src }));
-  if (item.remote) return item.remote.map((r) => ({ type: "url", src: r.full || r.src, thumb: r.src, alt: r.alt }));
-  return [];
+  const remote = item.remote ? item.remote.map((r) => ({ type: "url", src: r.full || r.src, thumb: r.src, alt: r.alt })) : [];
+  if (item.match) {
+    // 公式画像（検索結果）を先頭に、カタログ写真はその後ろに続ける
+    const assets = CANDS[item.match].list.map((src) => ({ type: "asset", src }));
+    return remote.concat(assets);
+  }
+  return remote;
 }
 
 let fetchTimer = null;
 function scheduleRemoteFetch(item, idx) {
   clearTimeout(fetchTimer);
   fetchTimer = setTimeout(async () => {
-    if (item.match || item.name.trim().length < 2 || item.remoteFor === item.name) return;
+    if (item.name.trim().length < 2 || item.remoteFor === item.name) return;
     try {
       const r = await fetch("/api/images?q=" + encodeURIComponent(item.name.trim()));
       const data = await r.json();
