@@ -360,7 +360,7 @@ document.getElementById("finishBtn").addEventListener("click", async () => {
     renderCard(document.getElementById("doneCard"), listForCard);
     const NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
     const lines = payload.items.map((it, i) => (payload.mode === "dasen" ? `${i + 1}番 ${it.name}` : `${NUMS[i] || (i + 1) + "."}${it.name}`)).join("\n");
-    const text = `【${listForCard.title}】\n${lines}\n${createdUrl}\n#好きリスト`;
+    const text = `【${listForCard.title}】\n${lines}\n【登録不要！URLから自分もリストを作る】\n${createdUrl}\n#好きリスト`;
     document.getElementById("postXBtn").href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
     show("done");
   } catch (e) {
