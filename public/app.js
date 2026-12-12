@@ -188,6 +188,7 @@ function doneRow(item, idx) {
 function editorRow(item, idx) {
   const div = document.createElement("div");
   div.className = "item-row open";
+  if (item.name.trim().length >= 2 && item.remoteFor !== item.name) scheduleRemoteFetch(item, idx);
   const dasen = sel.mode === "dasen";
   const cands = candidatesFor(item);
   const shownCands = cands.slice(0, item.shown);
@@ -217,7 +218,13 @@ function editorRow(item, idx) {
 
   const candArea = div.querySelector(".cand-area");
   if (item.name.trim()) {
-    if (cands.length) {
+    const waiting = item.name.trim().length >= 2 && item.remoteFor !== item.name;
+    if (waiting) {
+      const p = document.createElement("p");
+      p.className = "cand-note";
+      p.textContent = "写真の候補を探しています…";
+      candArea.appendChild(p);
+    } else if (cands.length) {
       const grid = document.createElement("div");
       grid.className = "cand-grid";
       shownCands.forEach((cand) => {
@@ -266,7 +273,7 @@ function editorRow(item, idx) {
     if (changed) {
       item.match = matchKey(v);
       item.shown = 9;
-      if (!item.match) scheduleRemoteFetch(item, idx);
+      scheduleRemoteFetch(item, idx);
       // 候補エリアだけ再描画したいが、入力フォーカス維持のため全体は描き直さない。
       // 名前が変わった場合は少し待ってから候補を更新する。
       clearTimeout(nameInput._t);
