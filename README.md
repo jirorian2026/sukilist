@@ -48,7 +48,7 @@ scripts/
 
 ### 写真候補
 - 既知の項目（PS5・＝LOVE・浜松餃子など12カテゴリ）は試作品のキュレーションカタログを継承。本体優先で、PS5なら周辺機器・ソフト単体を混ぜない。
-- 未知の名前は `/api/images` が Wikimedia Commons（自由ライセンス素材のみ）を検索して返す。サーバー側で許可する画像URLも upload.wikimedia.org のみに制限している。
+- 未知の名前は `/api/images` が候補を返す。最優先は Serper（Google画像検索結果API、環境変数 `SERPER_API_KEY` がある時だけ有効。2026-12-12導入）、次に Wikipedia 代表画像、Wikimedia Commons。保存時に許可する画像URLは https 全般（2000文字まで）に緩和済み。
 - 候補が無い場合は、関係ない画像で埋めず「自分の写真をアップロード／文字タイル」を出す。
 
 ### 悪用・権利対応（2026-12-10決定の実装分）
@@ -95,3 +95,10 @@ npm run dev:cf       # wrangler pages dev（Miniflare。KVはローカルシミ�
 - 不適切画像の公開前AIチェック
 - 「Xで表示する名前」欄の条件表示は実装済み（名前が長い／〜を含む場合に表示）。カード側の2行収まりとの連動プレビューは未実装
 - 人気リスト・新着リストなどの発見導線（初期版の目的「人のリストから出会える」の本体。保存基盤ができたので次に作れる）
+
+## デプロイ済み情報（2026-12-12開設）
+- 本番URL: https://sukilist.pages.dev （Cloudflare Pages、プロジェクト名 sukilist）
+- デプロイ方式: GitHub連携（jirorian2026/sukilist の main へpushすると自動デプロイ）。ビルドコマンド `npm install`、出力 `public`、ルート `/`
+- KV: 名前空間 sukilist-lists（IDは wrangler.toml に記載）、バインディング LISTS
+- 画像アセット: public/assets はGitに含めず、別プロジェクト sukilist-assets.pages.dev（直接アップロード方式）から配信。アプリ側の参照先は ASSET_BASE（app.js / functions/l/[id].js / functions/_lib/card.js）。画像差し替え時は sukilist-assets へ再アップロードする
+- 動作確認テストリスト: https://sukilist.pages.dev/l/8ihyal6fo
