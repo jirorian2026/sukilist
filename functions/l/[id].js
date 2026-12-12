@@ -6,7 +6,7 @@ import { esc } from "../_lib/util.js";
 function itemImageSrc(item, origin) {
   if (!item.image) return "";
   if (item.image.type === "upload") return item.image.src;
-  if (item.image.type === "asset") return "https://sukilist.pages.dev/" + item.image.src;
+  if (item.image.type === "asset") return "https://jirorian2026.github.io/sukilist/" + item.image.src;
   if (item.image.type === "url") return item.image.src;
   return "";
 }
