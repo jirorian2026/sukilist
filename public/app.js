@@ -106,11 +106,11 @@ function show(name) {
 renderCard(document.getElementById("sampleCard"), {
   title: "今年ハマったベスト5", count: 5, mode: "normal",
   items: [
-    { name: "MarvelRivals", image: { type: "url", src: "https://cdn1.epicgames.com/spt-assets/eb15454c010f4a748498cd3a62096a52/marvel-rivals-wq3mr.png" } },
+    { name: "GTA6", image: { type: "url", src: "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/4a35c9a8490c69fe89af0f52d4ac0249b230b4fdb12e8469.jpg" } },
     { name: "＝LOVE", image: { type: "url", src: "https://equal-love.jp/static/equallove/official/feature/tokyoDome202701_86qcm53x/image/kv.jpg" } },
     { name: "Muse", image: { type: "url", src: "https://img-v2.sbbit.jp/article/image/188153/bit202611061712280868.jpg" } },
-    { name: "焼き鮭", image: { type: "url", src: "https://tuuhan.co.jp/image_new/recipe/yakishake.jpg" } },
-    { name: "ベンチプレス", image: { type: "url", src: "https://realworkout.jp/wp-content/uploads/2024/01/iStock-1699555170-1024x683.jpg" } },
+    { name: "麻辣湯", image: { type: "url", src: "https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/rpr/nakajimakei/02703707/title-1787963756983.jpeg?exp=10800" } },
+    { name: "名古屋", image: { type: "url", src: "https://d2yuneokf1xzk4.cloudfront.net/nap-camp-files/wp-uploads/mag/2026/08/pixta_139468752_S.jpg" } },
   ],
 });
 document.getElementById("startBtn").addEventListener("click", () => { resetItems(); renderCreate(); show("create"); });
